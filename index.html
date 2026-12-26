@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171323">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PIIKKY SWAP">
+<link rel="manifest" href="manifest.webmanifest">
+<title>PIIKKY FACE SWAP STUDIO</title>
+<style>
+:root{color-scheme:dark;--bg:#100e18;--panel:#1b1826;--panel2:#252033;--line:#39334b;--pink:#f08bd5;--purple:#9b8cff;--muted:#aaa3ba;--white:#faf8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#30203c 0%,var(--bg) 48%);color:var(--white);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+main{max-width:920px;margin:auto;padding:18px 0 42px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-weight:900;letter-spacing:1.5px;font-size:19px}.brand span{color:var(--pink)}.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:3px}.pill{border:1px solid #4a4161;border-radius:30px;padding:7px 11px;color:#d8cfff;font-size:11px}
+h1{font-size:clamp(26px,6vw,42px);line-height:1.1;margin:12px 0 8px}p{color:var(--muted);line-height:1.55}.hero{margin-bottom:22px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:#171421;padding:6px;border:1px solid var(--line);border-radius:15px;margin:20px 0}.tab{background:transparent;border:0;color:var(--muted);padding:12px 5px;border-radius:10px;font-weight:700}.tab.active{background:linear-gradient(120deg,#7658a8,#c65caa);color:white}
+.card{background:linear-gradient(160deg,#211d2d,#191623);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}.card h2{font-size:16px;margin:0 0 4px}.hint{font-size:12px;color:var(--muted);margin:0 0 12px}.uploads{display:grid;grid-template-columns:1fr 1fr;gap:10px}.upload{border:1.5px dashed #665779;border-radius:14px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;background:#171421;position:relative;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.upload strong{font-size:13px}.upload small{color:var(--muted);font-size:11px;margin-top:5px}.upload .ico{font-size:26px;margin-bottom:8px}.upload img{max-width:100%;max-height:110px;object-fit:contain;border-radius:8px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.control{margin:13px 0}.control label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px;color:#e7e1f2}input[type=range]{width:100%;accent-color:var(--pink)}button,.btn{border:0;border-radius:12px;padding:13px 15px;font-weight:800;color:white;background:linear-gradient(110deg,#8a62c8,#d66eae);cursor:pointer}.secondary{background:#302a40;border:1px solid #514766}.danger{background:#542b43}.wide{width:100%;margin-top:10px}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btnrow button{flex:1}.canvaswrap{background:#0b0a10;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:180px;display:grid;place-items:center}.canvaswrap canvas{max-width:100%;height:auto;max-height:65vh;object-fit:contain}.empty{padding:35px 15px;text-align:center;color:var(--muted)}.notice{font-size:12px;color:#d8c9e7;background:#292137;border:1px solid #493657;border-radius:12px;padding:12px;line-height:1.5}.status{font-size:12px;color:#b9f3d0;min-height:18px;margin-top:8px}.hidden{display:none!important}.faces{display:flex;flex-direction:column;gap:8px}.faceitem{background:#171421;border:1px solid var(--line);padding:10px;border-radius:12px}.faceitem .row{font-size:12px}.small{font-size:11px;color:var(--muted)}footer{text-align:center;color:#766f85;font-size:11px;margin:24px 0 10px}
+@media(min-width:700px){.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.layout .card{margin:0}.full{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="brand">PIIKKY <span>FACE SWAP</span></div><div class="sub">STUDIO · PRIVATE PHOTO LAB</div></div><div class="pill" id="net">● LOCAL MODE</div></header>
+<section class="hero"><h1>Make a new <span style="color:var(--pink)">you.</span></h1><p>เครื่องมือจัดวางและผสานใบหน้าบนภาพโดยประมวลผลในเบราว์เซอร์ ภาพไม่ถูกอัปโหลดไปยังเซิร์ฟเวอร์</p></section>
+<nav class="tabs"><button class="tab active" data-mode="single">Single</button><button class="tab" data-mode="multi">Multi</button><button class="tab" data-mode="compare">Compare</button></nav>
+<div class="layout">
+<section class="card"><h2>01 · Target photo</h2><p class="hint">ภาพปลายทาง — ภาพที่ต้องการนำใบหน้าไปวาง</p><label class="upload"><input id="targetFile" type="file" accept="image/*"><span class="ico">▧</span><strong>เลือกภาพ Target</strong><small>แตะเพื่อเลือกรูปจาก Photos</small><img id="targetThumb" class="hidden"></label></section>
+<section class="card"><h2>02 · Source face</h2><p class="hint">ภาพต้นทาง — ภาพใบหน้าที่ต้องการใช้</p><label class="upload"><input id="sourceFile" type="file" accept="image/*"><span class="ico">◉</span><strong>เลือกภาพ Source</strong><small>แนะนำภาพหน้าตรง แสงชัด</small><img id="sourceThumb" class="hidden"></label></section>
+<section class="card full"><div class="row"><div><h2>03 · Face placement</h2><p class="hint">ปรับตำแหน่งและขนาดด้วยตนเอง</p></div><span class="pill" id="modeLabel">SINGLE FACE</span></div>
+<div class="control"><label>ตำแหน่งแนวนอน <span id="xv">50%</span></label><input id="posX" type="range" min="0" max="100" value="50"></div>
+<div class="control"><label>ตำแหน่งแนวตั้ง <span id="yv">48%</span></label><input id="posY" type="range" min="0" max="100" value="48"></div>
+<div class="control"><label>ขนาดใบหน้า <span id="sv">28%</span></label><input id="scale" type="range" min="8" max="75" value="28"></div>
+<div class="control"><label>ความนุ่มของขอบ <span id="fv">18%</span></label><input id="feather" type="range" min="0" max="45" value="18"></div>
+<div class="btnrow"><button class="secondary" id="addFace">＋ เพิ่มตำแหน่งใบหน้า</button><button class="secondary" id="reset">รีเซ็ตตำแหน่ง</button></div>
+<div id="faceList" class="faces" style="margin-top:10px"></div>
+</section>
+<section class="card full"><div class="row"><div><h2>04 · Preview</h2><p class="hint">ตัวอย่างผลลัพธ์ในเครื่อง</p></div><span class="pill">LIVE CANVAS</span></div>
+<div class="canvaswrap" id="canvaswrap"><div class="empty">อัปโหลดภาพ Target และ Source เพื่อเริ่มต้น</div><canvas id="out" class="hidden"></canvas></div>
+<div class="btnrow" style="margin-top:10px"><button class="secondary" id="showOriginal">ดูภาพต้นฉบับ</button><button class="secondary" id="showResult">ดูภาพผลลัพธ์</button></div>
+<div class="control"><label>ส่งออกภาพ <span>สูงสุดด้านยาว 4K</span></label><select id="exportSize" style="width:100%;padding:12px;border-radius:10px;background:#171421;color:white;border:1px solid var(--line)"><option value="original">ความละเอียดต้นฉบับ</option><option value="4k">ปรับด้านยาวเป็น 3840 px (Upscale หากจำเป็น)</option></select></div>
+<button class="wide" id="download">↓ ดาวน์โหลดภาพ</button><div class="status" id="status"></div>
+</section>
+<section class="card full"><h2>Privacy & prototype notes</h2><div class="notice">รุ่นทดลองนี้เป็นเครื่องมือวางภาพใบหน้าแบบ manual compositing ไม่ใช่ AI face identity transfer อัตโนมัติ ยังไม่มีการตรวจจับใบหน้า/ปรับสีผิว/warp ใบหน้าอัตโนมัติ การเลือก 4K เป็นการปรับขนาด Canvas ไม่ใช่ AI upscaling ภาพทั้งหมดทำงานในอุปกรณ์นี้</div></section>
+</div>
+<footer>PIIKKY FACE SWAP STUDIO · OFFLINE-FIRST · v0.1 prototype</footer>
+</main>
+<script src="app.js"></script>
+</body></html>
